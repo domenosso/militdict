@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Словарь милитариста</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Geologica', sans-serif;
+      background-color: #1a2e1f;
+      color: #ffffff;
+    }
+    header {
+      background-color: #2e4d38;
+      padding: 20px;
+      border-radius: 15px;
+      margin: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 {
+      font-weight: 700;
+      font-size: 24px;
+      margin: 0;
+    }
+    .header-buttons button {
+      background-color: #5e8b6b;
+      border: none;
+      padding: 10px 20px;
+      margin-left: 10px;
+      border-radius: 10px;
+      color: #ffffff;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    .header-buttons button:hover {
+      background-color: #4a7056;
+    }
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin: 0 20px;
+    }
+    .tab {
+      background-color: #2e4d38;
+      padding: 10px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: background-color 0.3s;
+    }
+    .tab:hover {
+      background-color: #3a5e46;
+    }
+    .tab.active {
+      background-color: #3a5e46;
+    }
+    .content {
+      margin: 20px;
+    }
+    .term {
+      margin-bottom: 20px;
+    }
+    .term h3 {
+      font-weight: 700;
+      font-size: 20px;
+      margin: 0 0 5px;
+    }
+    .term p {
+      font-weight: 500;
+      font-size: 16px;
+      margin: 0;
+    }
+    #add-term-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(30, 46, 31, 0.98);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+    }
+    #add-term-form {
+      background-color: #2e4d38;
+      padding: 30px;
+      border-radius: 15px;
+      width: 98%;
+      max-width: 1000px;
+      max-height: 98vh;
+      overflow-x: hidden;
+      overflow-y: auto;
+      position: relative;
+      box-sizing: border-box;
+    }
+    #add-term-form h2 {
+      font-weight: 700;
+      font-size: 24px;
+      margin: 0 0 20px;
+      text-align: center;
+      color: #ffffff;
+    }
+    #add-term-form input,
+    #add-term-form textarea,
+    #add-term-form select {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: none;
+      border-radius: 5px;
+      background-color: #5e8b6b;
+      color: #ffffff;
+      font-family: 'Geologica', sans-serif;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+    #add-term-form input::placeholder,
+    #add-term-form textarea::placeholder,
+    #add-term-form select:invalid {
+      color: #d3d3d3;
+    }
+    #add-term-form textarea {
+      height: 150px;
+      resize: vertical;
+    }
+    #add-term-form button {
+      background-color: #5e8b6b;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      color: #ffffff;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    #add-term-form button:hover {
+      background-color: #4a7056;
+    }
+    #close-modal {
+      position: absolute;
+      top: -30px;
+      right: 15px;
+      background-color: #5e8b6b;
+      border: none;
+      border-radius: 5px;
+      color: #ffffff;
+      font-size: 28px;
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.3s;
+      z-index: 1001;
+    }
+    #close-modal:hover {
+      background-color: #4a7056;
+    }
+    #search-input {
+      display: none;
+      width: 100%;
+      padding: 10px;
+      margin: 20px;
+      border: none;
+      border-radius: 5px;
+      background-color: #5e8b6b;
+      color: #ffffff;
+      font-family: 'Geologica', sans-serif;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+    #search-input::placeholder {
+      color: #d3d3d3;
+    }
+    #admin-login, #admin-panel {
+      display: none;
+      margin: 20px;
+      background-color: #2e4d38;
+      padding: 20px;
+      border-radius: 15px;
+    }
+    #admin-login input, #admin-panel input, #admin-panel textarea, #admin-panel select {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: none;
+      border-radius: 5px;
+      background-color: #5e8b6b;
+      color: #ffffff;
+      font-family: 'Geologica', sans-serif;
+      font-size: 16px;
+    }
+    #admin-login button, #admin-panel button {
+      background-color: #5e8b6b;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      color: #ffffff;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    #admin-login button:hover, #admin-panel button:hover {
+      background-color: #4a7056;
+    }
+    .request {
+      margin-bottom: 20px;
+      padding: 10px;
+      border: 1px solid #5e8b6b;
+      border-radius: 10px;
+    }
+    .notification {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background-color: #5e8b6b;
+      padding: 10px 20px;
+      border-radius: 10px;
+      color: #ffffff;
+      display: none;
+      z-index: 1002;
+    }
+  </style>
+</head>
+<body>
+  <header id="header">
+    <h1>Словарь милитариста</h1>
+    <div class="header-buttons">
+      <button onclick="showAddForm()">Добавить</button>
+      <button onclick="showSearch()">Поиск</button>
+    </div>
+  </header>
+  <input type="text" id="search-input" placeholder="Поиск термина..." oninput="filterTerms()">
+  <div id="admin-login">
+    <input type="password" id="admin-password" placeholder="Введите пароль">
+    <button onclick="loginAdmin()">Войти</button>
+  </div>
+  <div id="admin-panel">
+    <h2>Админ-панель</h2>
+    <h3>Добавить новый термин</h3>
+    <input type="text" id="admin-term-name" placeholder="Название термина">
+    <textarea id="admin-term-description" placeholder="Описание термина"></textarea>
+    <select id="admin-term-category">
+      <option value="" disabled selected>Выберите категорию</option>
+      <option value="artillery">Артиллерийские термины</option>
+      <option value="naval">Военно-морские термины</option>
+    </select>
+    <button onclick="addAdminTerm()">Добавить термин</button>
+    <h3>Заявки на добавление</h3>
+    <div id="pending-requests"></div>
+  </div>
+  <div class="tabs" id="tabs">
+    <div class="tab active" onclick="showTab('all')">Все термины</div>
+    <div class="tab" onclick="showTab('artillery')">Артиллерийские термины</div>
+    <div class="tab" onclick="showTab('naval')">Военно-морские термины</div>
+  </div>
+  <div id="add-term-modal">
+    <form id="add-term-form">
+      <button type="button" id="close-modal" onclick="closeAddForm()">×</button>
+      <h2>Добавление термина</h2>
+      <input type="text" id="term-name" placeholder="Название термина">
+      <textarea id="term-description" placeholder="Описание термина"></textarea>
+      <select id="term-category">
+        <option value="" disabled selected>Выберите категорию</option>
+        <option value="artillery">Артиллерийские термины</option>
+        <option value="naval">Военно-морские термины</option>
+      </select>
+      <button type="button" onclick="submitTermRequest()">Отправить заявку</button>
+    </form>
+  </div>
+  <div class="notification" id="notification">Ваша заявка отправлена</div>
+  <div class="content" id="terms-list"></div>
+
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+    import { getDatabase, ref, onValue, push, remove, set } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
+
+    // Firebase configuration
+    const firebaseConfig = {
+      apiKey: "AIzaSyB3hpxiBOuA9l-TpQD1pVl9SVFDNQTjmjY",
+      authDomain: "militarydict-1f34e.firebaseapp.com",
+      databaseURL: "https://militarydict-1f34e-default-rtdb.firebaseio.com",
+      projectId: "militarydict-1f34e",
+      storageBucket: "militarydict-1f34e.firebasestorage.app",
+      messagingSenderId: "1086374571699",
+      appId: "1:1086374571699:web:bdda71a35e9e86c2e1cac6",
+      measurementId: "G-G3K3JE30FR"
+    };
+
+    // Initialize Firebase
+    let db;
+    try {
+      const app = initializeApp(firebaseConfig);
+      db = getDatabase(app);
+    } catch (error) {
+      console.error('Firebase initialization failed:', error);
+      alert('Ошибка инициализации базы данных. Пожалуйста, проверьте конфигурацию Firebase.');
+    }
+
+    let terms = [];
+    let pendingRequests = [];
+
+    // Load approved terms from Firebase
+    function loadTerms() {
+      if (!db) {
+        console.error('Database not initialized');
+        return;
+      }
+      const termsRef = ref(db, 'terms');
+      onValue(termsRef, (snapshot) => {
+        terms = snapshot.val() ? Object.values(snapshot.val()) : [];
+        renderTerms();
+      }, (error) => {
+        console.error('Error loading terms:', error);
+      });
+    }
+
+    // Load pending requests for admin
+    function loadPendingRequests() {
+      if (!db) {
+        console.error('Database not initialized');
+        return;
+      }
+      const requestsRef = ref(db, 'pendingRequests');
+      onValue(requestsRef, (snapshot) => {
+        pendingRequests = snapshot.val() ? Object.entries(snapshot.val()).map(([id, data]) => ({ id, ...data })) : [];
+        renderPendingRequests();
+      }, (error) => {
+        console.error('Error loading pending requests:', error);
+      });
+    }
+
+    function saveTerm(term) {
+      if (!db) {
+        console.error('Database not initialized');
+        return;
+      }
+      const termsRef = ref(db, 'terms');
+      push(termsRef, term);
+    }
+
+    function savePendingRequest(term) {
+      if (!db) {
+        console.error('Database not initialized');
+        return;
+      }
+      const requestsRef = ref(db, 'pendingRequests');
+      push(requestsRef, term);
+    }
+
+    function renderTerms(category = 'all', searchQuery = '') {
+      const termsList = document.getElementById('terms-list');
+      termsList.innerHTML = '';
+      let filteredTerms = terms;
+      if (category !== 'all') {
+        filteredTerms = terms.filter(term => term.category === category);
+      }
+      if (searchQuery) {
+        filteredTerms = filteredTerms.filter(term => 
+          term.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          term.description.toLowerCase().includes(searchQuery.toLowerCase())
+        );
+      }
+      filteredTerms.forEach(term => {
+        const termDiv = document.createElement('div');
+        termDiv.className = 'term';
+        termDiv.innerHTML = `<h3>${term.name}</h3><p>${term.description}</p>`;
+        termsList.appendChild(termDiv);
+      });
+    }
+
+    function showTab(category) {
+      document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+      event.target.classList.add('active pregunta);
+      renderTerms(category);
+    }
+
+    function showAddForm() {
+      document.getElementById('add-term-modal').style.display = 'flex';
+      document.getElementById('search-input').style.display = 'none';
+      document.getElementById('admin-login').style.display = 'none';
+      document.getElementById('admin-panel').style.display = 'none';
+      document.getElementById('terms-list').style.display = 'block';
+      document.getElementById('term-name').focus();
+    }
+
+    function closeAddForm() {
+      document.getElementById('add-term-modal').style.display = 'none';
+      document.getElementById('term-name').value = '';
+      document.getElementById('term-description').value = '';
+      document.getElementById('term-category').value = '';
+    }
+
+    function showSearch() {
+      document.getElementById('search-input').style.display = 'block';
+      document.getElementById('add-term-modal').style.display = 'none';
+      document.getElementById('admin-login').style.display = 'none';
+      document.getElementById('admin-panel').style.display = 'none';
+      document.getElementById('terms-list').style.display = 'block';
+    }
+
+    function submitTermRequest() {
+      const name = document.getElementById('term-name').value.trim();
+      const description = document.getElementById('term-description').value.trim();
+      const category = document.getElementById('term-category').value;
+      if (name && description && (category === 'artillery' || category === 'naval')) {
+        savePendingRequest({ name, description, category });
+        const notification = document.getElementById('notification');
+        notification.style.display = 'block';
+        setTimeout(() => notification.style.display = 'none', 3000);
+        closeAddForm();
+      } else {
+        alert('Заполните все поля и выберите категорию.');
+      }
+    }
+
+    function filterTerms() {
+      const searchQuery = document.getElementById('search-input').value;
+      const activeTab = document.querySelector('.tab.active').getAttribute('onclick').match(/'([^']+)'/)[1];
+      renderTerms(activeTab, searchQuery);
+    }
+
+    function loginAdmin() {
+      if (!db) {
+        console.error('Database not initialized');
+        return;
+      }
+      const password = document.getElementById('admin-password').value;
+      const passwordRef = ref(db, 'p');
+      onValue(passwordRef, (snapshot) => {
+        if (snapshot.val() === password) {
+          document.getElementById('admin-login').style.display = 'none';
+          document.getElementById('admin-panel').style.display = 'block';
+          document.getElementById('terms-list').style.display = 'none';
+          document.getElementById('search-input').style.display = 'none';
+          document.getElementById('add-term-modal').style.display = 'none';
+          loadPendingRequests();
+        } else {
+          alert('Неверный пароль');
+        }
+      }, { onlyOnce: true }, (error) => {
+        console.error('Error checking password:', error);
+      });
+    }
+
+    function renderPendingRequests() {
+      const pendingList = document.getElementById('pending-requests');
+      pendingList.innerHTML = '';
+      pendingRequests.forEach(request => {
+        const requestDiv = document.createElement('div');
+        requestDiv.className = 'request';
+        requestDiv.innerHTML = `
+          <h3>${request.name}</h3>
+          <p>${request.description}</p>
+          <p>Категория: ${request.category === 'artillery' ? 'Артиллерийские термины' : 'Военно-морские термины'}</p>
+          <input type="text" id="edit-name-${request.id}" value="${request.name}">
+          <textarea id="edit-description-${request.id}">${request.description}</textarea>
+          <select id="edit-category-${request.id}">
+            <option value="artillery" ${request.category === 'artillery' ? 'selected' : ''}>Артиллерийские термины</option>
+            <option value="naval" ${request.category === 'naval' ? 'selected' : ''}>Военно-морские термины</option>
+          </select>
+          <button onclick="approveRequest('${request.id}')">Принять</button>
+          <button onclick="rejectRequest('${request.id}')">Отклонить</button>
+          <button onclick="editRequest('${request.id}')">Изменить</button>
+        `;
+        pendingList.appendChild(requestDiv);
+      });
+    }
+
+    function approveRequest(id) {
+      if (!db) {
+        console.error('Database not initialized');
+        return;
+      }
+      const name = document.getElementById(`edit-name-${id}`).value;
+      const description = document.getElementById(`edit-description-${id}`).value;
+      const category = document.getElementById(`edit-category-${id}`).value;
+      saveTerm({ name, description, category });
+      remove(ref(db, 'pendingRequests/' + id));
+    }
+
+    function rejectRequest(id) {
+      if (!db) {
+        console.error('Database not initialized');
+        return;
+      }
+      remove(ref(db, 'pendingRequests/' + id));
+    }
+
+    function editRequest(id) {
+      if (!db) {
+        console.error('Database not initialized');
+        return;
+      }
+      const name = document.getElementById(`edit-name-${id}`).value;
+      const description = document.getElementById(`edit-description-${id}`).value;
+      const category = document.getElementById(`edit-category-${id}`).value;
+      set(ref(db, 'pendingRequests/' + id), { name, description, category });
+    }
+
+    function addAdminTerm() {
+      if (!db) {
+        console.error('Database not initialized');
+        return;
+      }
+      const name = document.getElementById('admin-term-name').value.trim();
+      const description = document.getElementById('admin-term-description').value.trim();
+      const category = document.getElementById('admin-term-category').value;
+      if (name && description && (category === 'artillery' || category === 'naval')) {
+        saveTerm({ name, description, category });
+        document.getElementById('admin-term-name').value = '';
+        document.getElementById('admin-term-description').value = '';
+        document.getElementById('admin-term-category').value = '';
+      } else {
+        alert('Заполните все поля и выберите категорию.');
+      }
+    }
+
+    // Expose functions to global scope for inline onclick handlers
+    window.showAddForm = showAddForm;
+    window.showSearch = showSearch;
+    window.closeAddForm = closeAddForm;
+    window.submitTermRequest = submitTermRequest;
+    window.loginAdmin = loginAdmin;
+    window.addAdminTerm = addAdminTerm;
+    window.approveRequest = approveRequest;
+    window.rejectRequest = rejectRequest;
+    window.editRequest = editRequest;
+    window.showTab = showTab;
+    window.filterTerms = filterTerms;
+
+    // Check if on admin page via query parameter
+    if (window.location.search === '?admin=true') {
+      document.getElementById('admin-login').style.display = 'block';
+      document.getElementById('terms-list').style.display = 'none';
+      document.getElementById('header').style.display = 'none';
+      document.getElementById('tabs').style.display = 'none';
+      document.getElementById('search-input').style.display = 'none';
+    } else {
+      loadTerms();
+    }
+  </script>
+</body>
+</html>
